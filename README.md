@@ -2,49 +2,40 @@
 
 ## Overview
 
-This project investigates the relationship between students' use of generative AI tools and their academic outcomes. The objective is to determine whether students' study habits, AI usage patterns, and academic background can be used to predict burnout risk and academic performance.
+This project investigates whether students' use of generative AI tools, study habits, and academic background can be used to predict burnout risk and academic performance. It includes two machine learning tasks:
 
-The project applies supervised machine learning techniques to two prediction tasks:
+- Multiclass classification of burnout risk (Low, Medium, High)
+- Regression for predicting post-semester GPA and GPA change
 
-- Multiclass classification of student burnout risk.
-- Regression for predicting post-semester GPA and GPA change.
-
-A complete machine learning workflow was implemented, including data preprocessing, feature engineering, model training, hyperparameter tuning, model evaluation, and explainability using SHAP.
+The project covers the complete machine learning workflow, from data preprocessing to model interpretation using SHAP.
 
 ---
 
 ## Dataset
 
-The analysis uses a dataset containing information for **50,000 students**.
+The dataset contains information for **50,000 students**, including:
 
-### Features include:
-
-- Student demographics
-- Academic level
-- Weekly Generative AI usage
-- Traditional study hours
-- AI dependency score
-- Exam anxiety level
-- Pre-semester GPA
-- Burnout risk level
-- Post-semester GPA
+- Demographic information
+- Study habits
+- Weekly generative AI usage
+- AI dependency
+- Exam anxiety
+- Pre- and post-semester GPA
+- Burnout level
 
 ---
 
 ## Data Preprocessing
 
-The following preprocessing steps were performed before model training:
+The data preparation process included:
 
-- Removed duplicate and unnecessary features
-- Handled missing values
-- Encoded categorical variables using One-Hot Encoding
-- Split the dataset into training and testing sets
-- Removed variables that could introduce data leakage
-- Scaled numerical features when required by the model
+- Handling missing values
+- One-Hot Encoding categorical variables
+- Feature scaling (when required)
+- Train-test splitting
+- Removing data leakage features
 
-### Data Leakage Prevention
-
-The following variables were excluded because they contain information unavailable at prediction time:
+**Removed features**
 
 - `Student_ID`
 - `Post_Semester_GPA`
@@ -54,22 +45,18 @@ The following variables were excluded because they contain information unavailab
 
 ## Feature Engineering
 
-Several additional features were created to capture relationships between the original variables.
-
-Examples include:
+Additional features were created to capture interactions between variables, including:
 
 - AI-to-Study Ratio
 - Total Weekly Workload
 - AI Dependency × Weekly AI Hours
 - Anxiety × Study Hours
 
-These engineered features were used to improve the predictive power of the models.
-
 ---
 
 ## Models
 
-### Classification Models
+### Classification
 
 - Logistic Regression
 - Decision Tree
@@ -77,19 +64,19 @@ These engineered features were used to improve the predictive power of the model
 - XGBoost
 - Soft Voting Ensemble
 
-### Regression Models
+### Regression
 
 - Linear Regression
 - Random Forest Regressor
 - XGBoost Regressor
 
-Hyperparameter tuning was performed using GridSearchCV.
+Hyperparameters were optimized using **GridSearchCV**.
 
 ---
 
 ## Model Evaluation
 
-### Classification Metrics
+**Classification**
 
 - Accuracy
 - Precision
@@ -98,25 +85,21 @@ Hyperparameter tuning was performed using GridSearchCV.
 - ROC-AUC
 - Confusion Matrix
 
-### Regression Metrics
+**Regression**
 
 - R² Score
-- Mean Absolute Error (MAE)
-- Root Mean Squared Error (RMSE)
+- MAE
+- RMSE
 
 ---
 
 ## Model Explainability
 
-To better understand the predictions made by the models, SHAP (SHapley Additive Explanations) was used.
-
-The following visualizations were generated:
+Model predictions were interpreted using **SHAP**, including:
 
 - SHAP Summary Plots
 - SHAP Dependence Plots
 - Global Feature Importance
-
-These analyses explain both the importance of each feature and its effect on model predictions.
 
 ---
 
@@ -127,16 +110,15 @@ These analyses explain both the importance of each feature and its effect on mod
 - Compared five classification models.
 - Logistic Regression achieved the best overall performance.
 - Weekly Generative AI Hours was the most influential feature.
-- SHAP analysis provided explanations for individual and global predictions.
 
 ### GPA Prediction
 
-Two regression tasks were performed:
+Two regression tasks were evaluated:
 
-1. Predicting Post-Semester GPA
-2. Predicting GPA Change
+- Post-Semester GPA
+- GPA Change
 
-Predicting GPA achieved a high R² score, largely because pre-semester GPA strongly predicts future performance. Predicting GPA change proved to be a more challenging and realistic task, providing a better assessment of factors associated with academic improvement or decline.
+Predicting GPA achieved a high R² score, while predicting GPA change proved to be a more challenging and realistic task.
 
 ---
 
@@ -156,11 +138,9 @@ Predicting GPA achieved a high R² score, largely because pre-semester GPA stron
 
 ## Future Work
 
-Possible extensions of this project include:
+Potential improvements include:
 
-- Testing additional ensemble methods
-- Applying deep learning models
+- Evaluating additional ensemble methods
 - Using real-world educational datasets
-- Investigating longitudinal student performance
-- Including additional psychological and behavioral variables
-
+- Exploring deep learning approaches
+- Incorporating additional behavioral and psychological features
